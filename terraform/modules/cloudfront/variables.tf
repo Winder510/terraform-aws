@@ -18,10 +18,10 @@ variable "s3_bucket_regional_domain_name" {
   type        = string
 }
 
-variable "cloudfront_oai_path" {
-  description = "CloudFront Origin Access Identity path"
-  type        = string
-}
+# variable "cloudfront_oac_path" {
+#   description = "CloudFront Origin Access Control path"
+#   type        = string
+# }
 
 variable "price_class" {
   description = "CloudFront price class"

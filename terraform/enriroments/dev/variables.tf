@@ -15,3 +15,9 @@ variable "project_name" {
   type        = string
   default     = "ap-southeast-1"
 }
+
+variable "cloudfront_price_class" {
+  description = "CloudFront price class"
+  type        = string
+  default     = "PriceClass_100"
+}

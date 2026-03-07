@@ -50,10 +50,11 @@ resource "aws_cloudfront_distribution" "static_website" {
 
   restrictions {
     geo_restriction {
-      restriction_type = "none"
+      restriction_type = "whitelist"
+      locations        = ["US", "CA", "GB", "DE"]
     }
   }
-
+  
   viewer_certificate {
     cloudfront_default_certificate = true
   }

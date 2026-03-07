@@ -23,3 +23,8 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "cloudfront_distribution_arn" {
+  description = "CloudFront distribution ARN"
+  type        = string
+}

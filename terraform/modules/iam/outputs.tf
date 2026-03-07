@@ -12,8 +12,3 @@
 #   description = "CloudFront Origin Access Identity ID"
 #   value       = aws_cloudfront_origin_access_identity.s3_oai.id
 # }
-
-output "cloudfront_oac_id" {
-  description = "CloudFront OAC ID"
-  value       = aws_cloudfront_origin_access_control.s3_oac.id
-}

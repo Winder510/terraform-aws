@@ -18,11 +18,6 @@ variable "s3_bucket_regional_domain_name" {
   type        = string
 }
 
-variable "cloudfront_oac_id" {
-  description = "CloudFront Origin Access Control ID"
-  type        = string
-}
-
 variable "price_class" {
   description = "CloudFront price class"
   type        = string

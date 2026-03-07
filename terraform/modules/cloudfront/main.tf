@@ -1,3 +1,10 @@
+resource "aws_cloudfront_origin_access_control" "s3_oac" {
+  name                              = "${var.project_name}-oac"
+  description                       = "OAC for ${var.project_name} S3"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
+}
 
 resource "aws_cloudfront_distribution" "static_website" {
   enabled             = true
@@ -7,7 +14,7 @@ resource "aws_cloudfront_distribution" "static_website" {
   origin {
     domain_name = var.s3_bucket_regional_domain_name
     origin_id   = "S3-${var.s3_bucket_id}"
-    origin_access_control_id = var.cloudfront_oac_id
+    origin_access_control_id = aws_cloudfront_origin_access_control.s3_oac.id
   }
 
   default_cache_behavior {

@@ -1,4 +1,5 @@
 # IAM Roles and Policies
+
 # CloudFront OAI for S3
 resource "aws_cloudfront_origin_access_control" "s3_oac" {
   name                              = "${var.project_name}-oac"
@@ -17,6 +18,12 @@ data "aws_iam_policy_document" "s3_bucket_policy" {
     principals {
       type        = "Service"
       identifiers = ["cloudfront.amazonaws.com"]
+    }
+
+     condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceArn"
+      values   = [aws_cloudfront_origin_access_control.s3_oac.arn]
     }
   }
 }

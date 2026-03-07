@@ -13,7 +13,7 @@
 #   value       = aws_cloudfront_origin_access_identity.s3_oai.id
 # }
 
-# output "cloudfront_oai_iam_arn" {
-#   description = "CloudFront OAI IAM ARN"
-#   value       = aws_cloudfront_origin_access_identity.s3_oai.iam_arn
-# }
+output "cloudfront_oac_id" {
+  description = "CloudFront OAC ID"
+  value       = aws_cloudfront_origin_access_control.s3_oac.id
+}

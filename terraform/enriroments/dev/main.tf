@@ -46,6 +46,8 @@ module "cloudfront" {
   environment                    = var.environment
   s3_bucket_id                   = module.s3_static.bucket_id
   s3_bucket_regional_domain_name = module.s3_static.bucket_regional_domain_name
+  cloudfront_oac_id            = module.iam.cloudfront_oac_id
 
+  depends_on = [ module.iam ]
 }
 

@@ -47,3 +47,13 @@ module "iam" {
   tags          = local.common_tags
   cloudfront_distribution_arn = module.cloudfront.distribution_arn
 }
+
+module "lambda" {
+  source = "../../modules/lambda"
+
+  project_name  = var.project_name
+  environment   = var.environment
+  tags          = local.common_tags
+  lambda_execution_role_arn = module.iam.lambda_execution_role_arn
+
+}

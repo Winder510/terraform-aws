@@ -2,11 +2,12 @@
 
 resource "aws_lambda_function" "api_function" {
   function_name = "my-api-dev"
-  role          = aws_iam_role.lambda_role.arn
+  role          = var.lambda_execution_role_arn
   handler       = "index.handler"
   runtime       = "nodejs18.x"
 
-  filename = "dummy.zip"
+  filename         = "${path.module}/lambda-function.zip"
+  source_code_hash = filebase64sha256("${path.module}/lambda-function.zip")
 }
 
 # CloudWatch Log Group

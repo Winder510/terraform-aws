@@ -56,4 +56,17 @@ module "lambda" {
   tags          = local.common_tags
   lambda_execution_role_arn = module.iam.lambda_execution_role_arn
 
+  depends_on = [ module.iam ]
+}
+
+module "apigateway" {
+  source = "../../modules/apigateway"
+
+  project_name  = var.project_name
+  environment   = var.environment
+  tags          = local.common_tags
+  lambda_invoke_arn = module.lambda.function_invoke_arn
+  lambda_function_name = module.lambda.function_name
+  depends_on = [ module.lambda ]
+  
 }
